@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pengaduan Masyarakat – Desa Rambayan Lueng</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --white:      #ffffff;
+      --green-deep: #1a5c3a;
+      --green-mid:  #2d8653;
+      --green-pale: #e6f4ec;
+      --gold:       #c9a84c;
+      --gold-light: #f0e0b0;
+      --gray-dark:  #2e3438;
+      --gray-mid:   #5a6370;
+      --gray-light: #d4d8dc;
+      --gray-bg:    #f0f2f4;
+      --shadow-sm:  0 2px 12px rgba(0,0,0,.07);
+      --shadow-md:  0 6px 28px rgba(0,0,0,.12);
+      --shadow-lg:  0 16px 48px rgba(0,0,0,.18);
+      --radius:     14px;
+      --transition: .3s cubic-bezier(.4,0,.2,1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--gray-bg); color: var(--gray-dark); }
+    a { text-decoration: none; color: inherit; }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,.94); backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(26,92,58,.1);
+      box-shadow: var(--shadow-sm);
+    }
+    .nav-inner {
+      max-width: 1180px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 24px; height: 68px;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 12px; }
+    .logo-icon {
+      width: 42px; height: 42px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--green-deep), var(--green-mid));
+      display: flex; align-items: center; justify-content: center; font-size: 20px;
+    }
+    .logo-text h1 { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 700; color: var(--green-deep); line-height: 1.2; }
+    .logo-text span { font-size: 11px; color: var(--gray-mid); }
+    .nav-links { display: flex; align-items: center; gap: 4px; list-style: none; }
+    .nav-links a { display: block; padding: 8px 16px; font-size: 14px; font-weight: 500; color: var(--gray-mid); border-radius: 8px; transition: var(--transition); }
+    .nav-links a:hover { color: var(--green-deep); background: var(--green-pale); }
+    .nav-links a.active { color: var(--green-deep); background: var(--green-pale); font-weight: 600; }
+
+    /* HERO */
+    .page-hero {
+      background: linear-gradient(150deg, var(--green-deep) 0%, #0a2218 100%);
+      padding: 72px 24px 80px; text-align: center; position: relative; overflow: hidden;
+    }
+    .page-hero::before {
+      content:''; position: absolute; inset: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,.045) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .page-hero::after {
+      content:''; position: absolute; right: -80px; bottom: -80px;
+      width: 320px; height: 320px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,76,.12), transparent 70%);
+    }
+    .hero-content { position: relative; z-index: 2; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(201,168,76,.18); border: 1px solid rgba(201,168,76,.35);
+      padding: 6px 16px; border-radius: 100px;
+      font-size: 12px; font-weight: 600; color: var(--gold-light);
+      letter-spacing: .06em; text-transform: uppercase; margin-bottom: 20px;
+    }
+    .page-hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px,5vw,58px); color: var(--white);
+      font-weight: 700; margin-bottom: 16px; line-height: 1.15;
+    }
+    .page-hero p { font-size: 16px; color: rgba(255,255,255,.72); max-width: 520px; margin: 0 auto; }
+
+    /* BREADCRUMB */
+    .breadcrumb-bar {
+      background: var(--white); border-bottom: 1px solid var(--gray-light);
+    }
+    .breadcrumb-inner {
+      max-width: 1180px; margin: 0 auto; padding: 12px 24px;
+      display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--gray-mid);
+    }
+    .breadcrumb-inner a { color: var(--green-mid); font-weight: 500; }
+    .breadcrumb-inner a:hover { text-decoration: underline; }
+
+    /* MAIN CARD */
+    .main-wrap { max-width: 860px; margin: 0 auto; padding: 60px 24px 80px; }
+
+    .pengaduan-card {
+      background: var(--white); border-radius: 20px;
+      box-shadow: var(--shadow-lg); overflow: hidden;
+      animation: fadeUp .7s ease both;
+    }
+    .card-top {
+      background: linear-gradient(135deg, var(--green-pale), #d0eeda);
+      padding: 40px 48px 36px; text-align: center;
+      border-bottom: 1px solid rgba(45,134,83,.12);
+    }
+    .card-top-icon { font-size: 52px; margin-bottom: 16px; }
+    .card-top h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px; color: var(--green-deep); margin-bottom: 10px;
+    }
+    .card-top p { font-size: 15px; color: var(--gray-mid); max-width: 480px; margin: 0 auto; }
+
+    .card-body { padding: 48px; }
+
+    /* STEPS */
+    .steps { display: flex; flex-direction: column; gap: 20px; margin-bottom: 44px; }
+    .step {
+      display: flex; align-items: flex-start; gap: 18px;
+      padding: 18px 22px; border-radius: 12px;
+      background: var(--gray-bg); border: 1px solid var(--gray-light);
+      transition: var(--transition);
+    }
+    .step:hover { background: var(--green-pale); border-color: rgba(45,134,83,.25); }
+    .step-num {
+      width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+      background: var(--green-mid); color: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 15px;
+    }
+    .step-text h4 { font-size: 15px; font-weight: 600; color: var(--gray-dark); margin-bottom: 4px; }
+    .step-text p { font-size: 13px; color: var(--gray-mid); }
+
+    /* CTA BUTTON */
+    .cta-wrapper { text-align: center; margin-top: 12px; }
+    .btn-lapor {
+      display: inline-flex; flex-direction: column; align-items: center; gap: 6px;
+      background: linear-gradient(135deg, var(--green-deep), var(--green-mid));
+      color: var(--white); padding: 22px 56px; border-radius: 14px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 19px; font-weight: 700; border: none; cursor: pointer;
+      transition: var(--transition);
+      box-shadow: 0 8px 32px rgba(26,92,58,.35);
+      position: relative; overflow: hidden;
+    }
+    .btn-lapor::before {
+      content:''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,.12), transparent);
+      opacity: 0; transition: var(--transition);
+    }
+    .btn-lapor:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(26,92,58,.45); }
+    .btn-lapor:hover::before { opacity: 1; }
+    .btn-lapor:active { transform: translateY(-1px); }
+    .btn-lapor .sub { font-size: 12px; font-weight: 400; opacity: .8; }
+
+    /* OR divider */
+    .divider { display: flex; align-items: center; gap: 16px; margin: 32px 0; }
+    .divider hr { flex: 1; border: none; border-top: 1px solid var(--gray-light); }
+    .divider span { font-size: 13px; color: var(--gray-mid); white-space: nowrap; }
+
+    /* CATATAN */
+    .notice {
+      background: linear-gradient(135deg, #fff8e7, #fef3d0);
+      border: 1px solid rgba(201,168,76,.3); border-left: 4px solid var(--gold);
+      border-radius: 10px; padding: 18px 22px;
+      display: flex; gap: 14px; align-items: flex-start;
+    }
+    .notice .icon { font-size: 22px; flex-shrink: 0; margin-top: 1px; }
+    .notice p { font-size: 13px; color: #7a5c1a; line-height: 1.7; }
+    .notice strong { color: #5a3d08; }
+
+    /* INFO BOX GRID */
+    .info-boxes {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 20px;
+      margin-top: 48px;
+    }
+    .info-box {
+      background: var(--white); border: 1px solid var(--gray-light);
+      border-radius: 12px; padding: 24px; text-align: center;
+      box-shadow: var(--shadow-sm); transition: var(--transition);
+    }
+    .info-box:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+    .info-box .ib-icon { font-size: 28px; margin-bottom: 10px; }
+    .info-box h4 { font-size: 13px; font-weight: 700; color: var(--gray-dark); margin-bottom: 6px; }
+    .info-box p { font-size: 12px; color: var(--gray-mid); }
+
+    /* FOOTER */
+    footer {
+      background: var(--gray-dark); color: rgba(255,255,255,.6);
+      padding: 40px 24px 24px;
+    }
+    .footer-inner {
+      max-width: 1180px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: center; gap: 16px; margin-bottom: 24px;
+    }
+    .footer-brand h2 { font-family: 'Playfair Display', serif; font-size: 16px; color: var(--white); margin-bottom: 4px; }
+    .footer-brand p { font-size: 12px; }
+    .footer-contact { font-size: 12px; line-height: 2; }
+    hr.fdiv { border: none; border-top: 1px solid rgba(255,255,255,.08); max-width: 1180px; margin: 0 auto 16px; }
+    .footer-bottom { max-width: 1180px; margin: 0 auto; font-size: 11px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .footer-bottom span { color: var(--gold-light); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 640px) {
+      .card-top, .card-body { padding: 28px 24px; }
+      .info-boxes { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">
+      <div class="logo-icon">🏡</div>
+      <div class="logo-text">
+        <h1>Desa Rambayan Lueng</h1>
+        <span>Kec. Peukan Baro · Kab. Pidie · Aceh</span>
+      </div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Beranda</a></li>
+      <li><a href="index.html">Informasi</a></li>
+      <li><a href="pengaduan.html" class="active">Pengaduan</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="page-hero">
+  <div class="hero-content">
+    <div class="hero-badge">📋 Layanan Resmi Desa</div>
+    <h1>Pengaduan Masyarakat</h1>
+    <p>Suara Anda adalah prioritas kami. Sampaikan laporan, keluhan, atau aspirasi secara mudah dan transparan.</p>
+  </div>
+</div>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb-bar">
+  <div class="breadcrumb-inner">
+    <a href="index.html">🏠 Beranda</a>
+    <span>›</span>
+    <span>Pengaduan Masyarakat</span>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main-wrap">
+
+  <div class="pengaduan-card">
+
+    <div class="card-top">
+      <div class="card-top-icon">📬</div>
+      <h2>Buat Laporan Pengaduan</h2>
+      <p>Silakan klik tombol di bawah untuk membuat laporan. Anda akan diarahkan ke formulir resmi yang aman dan mudah diisi.</p>
+    </div>
+
+    <div class="card-body">
+
+      <!-- LANGKAH -->
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-text">
+            <h4>Klik tombol "Buat Laporan" di bawah</h4>
+            <p>Anda akan diarahkan ke Google Form resmi Desa Rambayan Lueng.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-text">
+            <h4>Isi formulir dengan lengkap dan jelas</h4>
+            <p>Cantumkan nama, nomor telepon, dan uraian pengaduan Anda secara detail.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-text">
+            <h4>Kirim formulir dan tunggu respons</h4>
+            <p>Aparatur desa akan menindaklanjuti laporan Anda dalam 3×24 jam kerja.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- TOMBOL UTAMA -->
+      <div class="cta-wrapper">
+        <a href="https://forms.gle/mcCWnYZCsetF1b778" target="_blank" rel="noopener noreferrer">
+          <button class="btn-lapor">
+            📋 Buat Laporan Sekarang
+            <span class="sub">Diarahkan ke Google Form resmi</span>
+          </button>
+        </a>
+      </div>
+
+      <div class="divider">
+        <hr><span>Informasi Penting</span><hr>
+      </div>
+
+      <!-- NOTICE -->
+      <div class="notice">
+        <div class="icon">💡</div>
+        <p>
+          <strong>Catatan:</strong> Ganti link pada tombol di atas dengan tautan Google Form resmi desa Anda.
+          Pastikan formulir Google sudah diaktifkan dan dapat menerima respons dari masyarakat umum.
+          Seluruh data yang masuk bersifat rahasia dan hanya dapat diakses oleh aparatur desa yang berwenang.
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- INFO BOXES -->
+  <div class="info-boxes">
+    <div class="info-box">
+      <div class="ib-icon">⏱</div>
+      <h4>Waktu Respons</h4>
+      <p>Laporan ditindaklanjuti dalam 3×24 jam kerja</p>
+    </div>
+    <div class="info-box">
+      <div class="ib-icon">🔒</div>
+      <h4>Data Terlindungi</h4>
+      <p>Identitas pelapor dijaga kerahasiaannya</p>
+    </div>
+    <div class="info-box">
+      <div class="ib-icon">📲</div>
+      <h4>Mudah & Gratis</h4>
+      <p>Cukup isi formulir online, tidak perlu datang ke kantor</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <h2>🏡 Desa Rambayan Lueng</h2>
+      <p>Melayani dengan sepenuh hati untuk kemajuan bersama.</p>
+    </div>
+    <div class="footer-contact">
+      <div>📍 Desa Rambayan Lueng, Kec. Peukan Baro</div>
+      <div>🗺 Kabupaten Pidie, Provinsi Aceh</div>
+      <div>✉️ rambayan.lueng@aceh.go.id</div>
+    </div>
+  </div>
+  <hr class="fdiv">
+  <div class="footer-bottom">
+    <span>© 2025 Pemerintah Desa Rambayan Lueng. Hak cipta dilindungi.</span>
+    <span>🌿 Untuk kesejahteraan masyarakat</span>
+  </div>
+</footer>
+
+</body>
+</html>
